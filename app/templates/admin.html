@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Керування Клієнтами (Чорний Списоку Неплатників)</h2>
+<div class="card">
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+        <thead style="background: #eee;">
+            <tr>
+                <th>ID</th>
+                <th>Клієнт</th>
+                <th>Статус</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clients %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.username }}</td>
+                <td>
+                    {% if c.is_blocked %}
+                        <span class="error">БЛОКОВАНИЙ (в чорному списку)</span>
+                    {% else %}
+                        <span class="success">Активний</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="/admin/block" style="display:inline;">
+                        <input type="hidden" name="user_id" value="{{ c.id }}">
+                        {% if c.is_blocked %}
+                            <input type="hidden" name="action" value="unblock">
+                            <button type="submit" class="btn">Розблокувати</button>
+                        {% else %}
+                            <input type="hidden" name="action" value="block">
+                            <button type="submit" class="btn" style="color:red;">Занести в чорний список</button>
+                        {% endif %}
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

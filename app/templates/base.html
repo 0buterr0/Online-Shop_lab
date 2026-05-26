@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Інтернет-Магазин (Лаба 1)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f4f4f4; }
+        nav { background: #333; padding: 10px; color: white; margin-bottom: 20px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { padding: 5px 10px; cursor: pointer; }
+        .error { color: red; font-weight: bold; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Каталог товарів</a>
+        {% if current_user %}
+            {% if current_user.role == 'admin' %}
+                <a href="/admin" style="color: #ffcc00;">Панель Адміна</a>
+            {% endif %}
+            <span style="float:right;">Вітаємо, <b>{{ current_user.username }}</b> ({{ current_user.role }}) | <a href="/logout">Вийти</a></span>
+        {% else %}
+            <a href="/login" style="float:right;">Увійти</a>
+        {% endif %}
+    </nav>
+    
+    {% block content %}{% endblock %}
+</body>
+</html>
